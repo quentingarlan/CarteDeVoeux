@@ -6,4 +6,7 @@
     CertificateArn = 'arn:aws:acm:us-east-1:<compte>:certificate/<id>'
     # Facultatif : zone Route 53, pour créer les enregistrements A/AAAA.
     HostedZoneId   = ''
+    # Facultatif : domaine supplémentaire servi en parallèle (sans www), couvert lui aussi par le certificat, et sa zone Route 53.
+    ExtraDomainName   = ''
+    ExtraHostedZoneId = ''
 }

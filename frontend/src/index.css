@@ -438,17 +438,107 @@ footer p {
   margin: 8px 0 0;
 }
 
-.coffee {
-  display: inline-block;
-  padding: 10px 20px;
-  border-radius: 999px;
-  background: #ffdd00;
-  color: #000;
-  font-weight: 900;
-  text-decoration: none;
-  transition: transform 0.15s;
+/* Pied de page commun à mes sites (voir components/SiteFooter.tsx) */
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 0;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
 }
 
-.coffee:hover {
-  transform: rotate(-3deg) scale(1.05);
+.site-footer__links li:not(.site-footer__label) + li::before {
+  content: '·';
+  margin: 0 8px;
+}
+
+.site-footer__label {
+  margin-right: 6px;
+}
+
+.site-footer__link {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.site-footer__link:hover {
+  color: var(--text);
+}
+
+.suggestion-dialog {
+  width: min(480px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 1rem;
+  text-align: left;
+}
+
+.suggestion-dialog::backdrop {
+  background: rgba(43, 33, 24, 0.5);
+}
+
+.suggestion-dialog__body {
+  padding: 24px;
+}
+
+.suggestion-dialog__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.suggestion-dialog__head h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.suggestion-dialog__close {
+  border: 0;
+  background: none;
+  padding: 0 4px;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.suggestion-dialog__form {
+  display: flex;
+  flex-direction: column;
+}
+
+.suggestion-dialog__form p {
+  margin: 0 0 14px;
+}
+
+.suggestion-dialog input,
+.suggestion-dialog textarea {
+  font: inherit;
+  font-weight: 400;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 2px solid var(--border);
+}
+
+.suggestion-dialog textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+/* Piège à bots : hors de l'écran, jamais rempli par un humain. */
+.suggestion-dialog__trap {
+  position: absolute;
+  left: -9999px;
 }

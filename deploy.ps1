@@ -15,7 +15,9 @@ param(
     [string]$Region = 'eu-central-1',
     [string]$DomainName,
     [string]$CertificateArn,
-    [string]$HostedZoneId
+    [string]$HostedZoneId,
+    [string]$ExtraDomainName,
+    [string]$ExtraHostedZoneId
 )
 
 $ErrorActionPreference = 'Stop'
@@ -35,7 +37,7 @@ try {
     $configPath = Join-Path $PSScriptRoot 'deploy.config.psd1'
     if (Test-Path $configPath) {
         $config = Import-PowerShellDataFile $configPath
-        foreach ($name in 'DomainName', 'CertificateArn', 'HostedZoneId') {
+        foreach ($name in 'DomainName', 'CertificateArn', 'HostedZoneId', 'ExtraDomainName', 'ExtraHostedZoneId') {
             if (-not $PSBoundParameters.ContainsKey($name) -and $config.ContainsKey($name)) {
                 Set-Variable -Name $name -Value $config[$name]
             }
@@ -50,6 +52,8 @@ try {
     if ($DomainName) { $overrides += "DomainName=$DomainName" }
     if ($CertificateArn) { $overrides += "CertificateArn=$CertificateArn" }
     if ($HostedZoneId) { $overrides += "HostedZoneId=$HostedZoneId" }
+    if ($ExtraDomainName) { $overrides += "ExtraDomainName=$ExtraDomainName" }
+    if ($ExtraHostedZoneId) { $overrides += "ExtraHostedZoneId=$ExtraHostedZoneId" }
     $deployArgs = @('deploy', '--stack-name', $StackName, '--region', $Region, '--capabilities', 'CAPABILITY_IAM',
         '--resolve-s3', '--no-confirm-changeset', '--no-fail-on-empty-changeset')
     if ($overrides) { $deployArgs += @('--parameter-overrides') + $overrides }

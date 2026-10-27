@@ -53,7 +53,6 @@ const fr = {
   distort: '🤪 Déformer !',
   resultsTitle: 'Le résultat (désolé)',
   resultsHint: 'Choisissez votre préférée pour en faire une carte.',
-  coffee: '☕ Offrez-moi un café',
   privacy: "Vos photos sont supprimées automatiquement sous 24 h. Aucun visage n'a été blessé durablement.",
   drop: {
     change: '📷 Changer de photo',
@@ -152,7 +151,6 @@ const en: Messages = {
   distort: '🤪 Distort!',
   resultsTitle: 'The result (sorry)',
   resultsHint: 'Pick your favourite to turn it into a card.',
-  coffee: '☕ Buy me a coffee',
   privacy: 'Your photos are automatically deleted within 24 hours. No face was permanently harmed.',
   drop: {
     change: '📷 Change photo',

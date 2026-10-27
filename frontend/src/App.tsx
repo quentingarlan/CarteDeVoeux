@@ -4,10 +4,9 @@ import { ApiError, generateImages, getEffects, uploadPhoto, type Effect, type Ge
 import { CardEditor } from './components/CardEditor'
 import { FocusPicker, type Focus } from './components/FocusPicker'
 import { PhotoDrop } from './components/PhotoDrop'
+import { SiteFooter } from './components/SiteFooter'
 import { effectName, switchLanguage, t } from './i18n'
 import { preparePhoto, rotatePhoto, type PreparedPhoto } from './photo'
-
-const BUY_ME_A_COFFEE_URL = 'https://buymeacoffee.com/quentingarlan'
 
 export default function App() {
   const [, setEffects] = useState<Effect[]>([])
@@ -187,12 +186,9 @@ export default function App() {
         </section>
       </main>
 
-      <footer>
-        <a className="coffee" href={BUY_ME_A_COFFEE_URL} target="_blank" rel="noopener noreferrer" onClick={() => track('coffee_clicked')}>
-          {t.coffee}
-        </a>
+      <SiteFooter site="cartesvoeux" onCoffeeClick={() => track('coffee_clicked')}>
         <p>{t.privacy}</p>
-      </footer>
+      </SiteFooter>
     </>
   )
 }
