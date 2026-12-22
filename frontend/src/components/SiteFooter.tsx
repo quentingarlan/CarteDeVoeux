@@ -4,7 +4,7 @@ import { lang, type Lang } from '../i18n'
 // Pied de page commun à mes sites (même fichier dans CarteVoeux et CalendarGenerator) : suggestion, café, autres sites.
 // Les suggestions passent par l'API de MetalCorner, qui autorise ce domaine en CORS (SuggestionOrigins dans son template.yaml).
 
-export type SiteId = 'metalcorner' | 'cartesvoeux' | 'calendrier' | 'toporflop'
+export type SiteId = 'metalcorner' | 'cartesvoeux' | 'calendrier' | 'toporflop' | 'crowded'
 
 const SUGGESTION_URL = 'https://metal-corner.com/api/suggestions'
 const BUY_ME_A_COFFEE_URL = 'https://buymeacoffee.com/quentingarlan'
@@ -30,6 +30,11 @@ const SITES: { id: SiteId; name: Record<Lang, string>; url: Record<Lang, string>
     id: 'toporflop',
     name: { fr: 'TopOrFlop', en: 'TopOrFlop' },
     url: { fr: 'https://toporflops.com/', en: 'https://toporflops.com/?lang=en' },
+  },
+  {
+    id: 'crowded',
+    name: { fr: 'Crowded', en: 'Crowded' },
+    url: { fr: 'https://isitcrowded.sitedemalade.com/', en: 'https://isitcrowded.sitedemalade.com/' },
   },
 ]
 
